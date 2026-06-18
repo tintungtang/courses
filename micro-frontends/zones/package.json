@@ -1,0 +1,20 @@
+{
+  "name": "next-multi-zones-ecommerce-demo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.7.1",
+  "scripts": {
+    "dev": "concurrently -n shell,products,orders -c blue,green,magenta \"pnpm dev:shell\" \"pnpm dev:products\" \"pnpm dev:orders\"",
+    "dev:shell": "pnpm --filter @zones/shell dev",
+    "dev:products": "pnpm --filter @zones/products dev",
+    "dev:orders": "pnpm --filter @zones/orders dev",
+    "build": "pnpm -r --filter './packages/**' --filter './apps/**' build",
+    "lint": "pnpm -r --filter './packages/**' --filter './apps/**' lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.2.9",
+    "typescript": "^6.0.3"
+  }
+}

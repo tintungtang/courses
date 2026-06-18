@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <header class="app-header">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">EC</span>
+      <span>
+        <strong>Ecommerce MFE Demo</strong>
+        <small>Angular host shell</small>
+      </span>
+    </a>
+
+    <div class="header-actions" aria-label="Demo environment status">
+      <app-cart-button-remote>Wrapped As Web Component</app-cart-button-remote>
+
+      <app-card-button-v2-remote></app-card-button-v2-remote>
+      <span class="environment-pill">Training mode</span>
+      <span class="sync-status">Federated remotes online</span>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="nav-section-label">Demo areas</div>
+      <nav class="remote-menu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <span>Dashboard</span>
+          <small>Host</small>
+        </a>
+        <a routerLink="products" routerLinkActive="active">
+          <span>Products</span>
+          <small>Angular remote</small>
+        </a>
+        <a routerLink="orders" routerLinkActive="active">
+          <span>Orders</span>
+          <small>React remote</small>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
